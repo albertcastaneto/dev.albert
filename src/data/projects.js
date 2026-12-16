@@ -25,7 +25,7 @@ const projects = [
     icon: 'bx-water',
     title: 'School of Fish',
     subtitle: 'Gamified Learning SaaS for Schools · ASP.NET Core · SignalR · PixiJS',
-    desc: 'My own SaaS product: a self-paced learning platform schools can sign up for. Learners finish lessons and quizzes to earn Fish Food, feed their own fish through five evolution stages, and watch it swim live with their classmates\' fish in The Big Ocean.',
+    desc: 'My own idea, designed and built solo as a SaaS product: a self-paced learning platform schools can sign up for. Learners finish lessons and quizzes to earn Fish Food, feed their own fish through five evolution stages, and watch it swim live with their classmates\' fish in The Big Ocean.',
     highlights: [
       'Live shared aquarium: SignalR pushes updates, PixiJS draws up to 500 fish from shared textures',
       'Tamper-proof reward economy: append-only ledger, server-side awards in transactions, daily cap',
@@ -34,7 +34,7 @@ const projects = [
       'Load-tested with 1,000 learners; WCAG 2.1 AA checks for every role at desktop and 320px',
     ],
     tags: ['.NET 10', 'ASP.NET Core MVC', 'EF Core', 'SQL Server', 'SignalR', 'PixiJS', 'xUnit'],
-    impact: 'Built to pilot-ready and heading to launch as a SaaS: security review, backups, monitoring plan and a teacher guide included.',
+    impact: 'Taken solo from idea to pilot-ready, now heading to launch as a SaaS: security review, backups, monitoring plan and a teacher guide included.',
     status: 'Private repo · demo on request',
     links: {},
   },

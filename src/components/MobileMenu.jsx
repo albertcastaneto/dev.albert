@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import { toggleThemeFrom, useIsLight } from '../theme'
 
 const NAV_LINKS = [
   { label: 'About', href: '#about' },
@@ -16,6 +17,7 @@ const SOCIAL_LINKS = [
 
 function MobileMenu() {
   const [isOpen, setIsOpen] = useState(false)
+  const isLight = useIsLight()
 
   useEffect(() => {
     document.body.style.overflow = isOpen ? 'hidden' : ''
@@ -97,6 +99,15 @@ function MobileMenu() {
 
         <div className="mobile-menu-social">
           {renderSocialLinks()}
+          <button
+            className="mobile-theme-btn"
+            onClick={toggleThemeFrom}
+            tabIndex={isOpen ? 0 : -1}
+            aria-label={isLight ? 'Switch to dark theme' : 'Switch to light theme'}
+          >
+            <i key={isLight ? 'moon' : 'sun'} className={`bx ${isLight ? 'bx-moon' : 'bx-sun'} theme-icon`} />
+            <span>{isLight ? 'Dark' : 'Light'}</span>
+          </button>
         </div>
       </div>
     </>

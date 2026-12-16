@@ -109,6 +109,19 @@
             transition: .2s; font-size: 17px;
         }
         .theme-btn:hover { border-color: var(--amber); color: var(--amber); }
+        .theme-btn { overflow: hidden; }
+        .theme-btn:active { transform: scale(.9); }
+        /* The new icon spins and drops in each time the theme flips */
+        .theme-icon { animation: themeIconIn .6s cubic-bezier(.34,1.56,.64,1) both; }
+        @keyframes themeIconIn {
+            from { transform: rotate(-120deg) translateY(-14px) scale(.4); opacity: 0; }
+            to   { transform: none; opacity: 1; }
+        }
+        /* Theme switch: keep the old page still while the new one grows over it (see ThemeToggle) */
+        ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+        ::view-transition-old(root) { z-index: 1; }
+        ::view-transition-new(root) { z-index: 2; }
+        @media (prefers-reduced-motion: reduce) { .theme-icon { animation: none; } }
 
         /* MOBILE MENU */
         .mobile-menu-btn {

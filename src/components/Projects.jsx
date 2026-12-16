@@ -5,31 +5,70 @@ import projects from '../data/projects'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const enterpriseProjects = projects.filter(p => p.type === 'enterprise')
-const webProjects = projects.filter(p => p.type === 'web')
+const featuredProjects = projects.filter(p => p.section === 'featured')
+const moreProjects = projects.filter(p => p.section === 'more')
+const professionalProjects = projects.filter(p => p.section === 'professional')
+
+export function ProjectFlow({ steps }) {
+  return (
+    <div className="project-flow" aria-label={`Process: ${steps.join(', then ')}`}>
+      {steps.map((step, i) => (
+        <div className="project-flow-step" key={step}>
+          <span className="project-flow-node">{step}</span>
+          {i < steps.length - 1 && <i className="bx bx-right-arrow-alt" aria-hidden="true"></i>}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+export function ProjectLinks({ project }) {
+  const { live, repo } = project.links || {}
+  return (
+    <div className="project-links">
+      {live && (
+        <a className="project-live-link" href={live} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()}>
+          <i className="bx bx-link-external"></i> Live demo
+        </a>
+      )}
+      {repo && (
+        <a className="project-live-link" href={repo} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()}>
+          <i className="bx bxl-github"></i> Source
+        </a>
+      )}
+      {!live && !repo && (
+        <div className="project-private-badge">
+          <i className="bx bx-lock-alt"></i> {project.status}
+        </div>
+      )}
+    </div>
+  )
+}
 
 function ProjectCard({ project, onClick }) {
   return (
-    <div className="project-card" onClick={onClick}>
+    <div
+      className="project-card"
+      onClick={onClick}
+      onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick() } }}
+      role="button"
+      tabIndex={0}
+      aria-label={`${project.title}: view details`}
+    >
       <div className="project-img">
         {project.img ? (
-          <img
-            src={project.img}
-            alt={project.imgAlt}
-            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-          />
+          <img src={project.img} alt={project.imgAlt} loading="lazy" />
         ) : (
-          <div className="project-img-placeholder">
-            <i className={`bx ${project.icon}`}></i>
-            <span>{project.url ? 'Web Project' : 'Internal System'}</span>
+          <div className="project-img-diagram">
+            <ProjectFlow steps={project.flow} />
           </div>
         )}
         <span className="project-img-label">{project.label}</span>
+        {project.status && (project.links?.live || project.links?.repo) && (
+          <span className="project-status">{project.status}</span>
+        )}
         <div className="project-view-overlay">
-          <span>
-            <i className={`bx ${project.url ? 'bx-link-external' : 'bx-expand-alt'}`}></i>
-            {project.url ? ' Live Site' : ' View Details'}
-          </span>
+          <span><i className="bx bx-expand-alt"></i> View details</span>
         </div>
       </div>
       <div className="project-body">
@@ -39,28 +78,14 @@ function ProjectCard({ project, onClick }) {
         <h3>{project.title}</h3>
         <p>{project.desc}</p>
         <div className="project-tags">
-          {project.tags.map((tag, i) => (
-            <span className="tag" key={i}>{tag}</span>
+          {project.tags.map(tag => (
+            <span className="tag" key={tag}>{tag}</span>
           ))}
         </div>
         <div className="project-impact">
-          <i className='bx bx-trending-up'></i> {project.impact}
+          <i className="bx bx-trending-up"></i> {project.impact}
         </div>
-        {project.url ? (
-          <a
-            className="project-live-link"
-            href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={e => e.stopPropagation()}
-          >
-            <i className='bx bx-link-external'></i> View Live Site
-          </a>
-        ) : (
-          <div className="project-private-badge">
-            <i className='bx bx-lock-alt'></i> Private — Internal System
-          </div>
-        )}
+        <ProjectLinks project={project} />
       </div>
     </div>
   )
@@ -123,15 +148,15 @@ function Projects({ onProjectClick }) {
   return (
     <section id="projects">
 
-      {/* ── Enterprise Systems ── */}
+      {/* ── Featured ── */}
       <div className="projects-header">
-        <p className="section-eyebrow">Work</p>
-        <h2 className="section-title" style={{ marginBottom: 0 }}>Enterprise Systems</h2>
+        <p className="section-eyebrow">Selected Work</p>
+        <h2 className="section-title" style={{ marginBottom: 0 }}>Featured Projects</h2>
       </div>
 
       <div className="projects-track-wrap">
         <div className="projects-track" id="projectsTrack" ref={trackRef}>
-          {enterpriseProjects.map(project => (
+          {featuredProjects.map(project => (
             <ProjectCard
               key={project.id}
               project={project}
@@ -147,25 +172,34 @@ function Projects({ onProjectClick }) {
         <i className='bx bx-right-arrow-alt'></i> Drag to explore &nbsp;·&nbsp; Click any card to view details
       </div>
 
-      {/* ── Web Projects ── */}
+      {/* ── More projects ── */}
       <div className="projects-header" style={{ marginTop: '72px' }}>
-        <p className="section-eyebrow">Web</p>
-        <h2 className="section-title" style={{ marginBottom: '32px' }}>Web Projects</h2>
+        <p className="section-eyebrow">Also built</p>
+        <h2 className="section-title" style={{ marginBottom: '32px' }}>More Projects</h2>
       </div>
 
       <div className="web-projects-grid" style={{ padding: '0 var(--gutter)' }}>
-        {webProjects.map(project => (
+        {moreProjects.map(project => (
           <div key={project.id} className="web-project-card">
-            <ProjectCard
-              project={project}
-              onClick={() => {
-                if (project.url) {
-                  window.open(project.url, '_blank', 'noopener,noreferrer')
-                } else {
-                  onProjectClick(project)
-                }
-              }}
-            />
+            <ProjectCard project={project} onClick={() => onProjectClick(project)} />
+          </div>
+        ))}
+      </div>
+
+      {/* ── Professional work ── */}
+      <div className="projects-header" style={{ marginTop: '72px' }}>
+        <p className="section-eyebrow">At work</p>
+        <h2 className="section-title" style={{ marginBottom: '12px' }}>Professional Work</h2>
+        <p className="projects-note">
+          Internal systems built for my employer. The code and screens are confidential,
+          so these are described rather than shown.
+        </p>
+      </div>
+
+      <div className="web-projects-grid" style={{ padding: '0 var(--gutter)' }}>
+        {professionalProjects.map(project => (
+          <div key={project.id} className="web-project-card">
+            <ProjectCard project={project} onClick={() => onProjectClick(project)} />
           </div>
         ))}
       </div>

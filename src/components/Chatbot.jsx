@@ -1,11 +1,27 @@
 import { useState, useRef } from 'react'
+import projects from '../data/projects'
 
 const apiKey = import.meta.env.VITE_GROQ_API_KEY
+
+const sectionTitles = {
+  featured: 'FEATURED PROJECTS',
+  more: 'MORE PROJECTS',
+  professional: 'PROFESSIONAL WORK (built at work; confidential, so no screenshots or code can be shared)',
+}
+
+const projectSummary = Object.entries(sectionTitles)
+  .map(([section, heading]) => {
+    const items = projects
+      .filter(p => p.section === section)
+      .map(p => `- ${p.title} (${p.subtitle}): ${p.desc}${p.status ? ` Status: ${p.status}.` : ''}`)
+    return `${heading}:\n${items.join('\n')}`
+  })
+  .join('\n\n')
 
 const portfolioContext = `
 You are a helpful assistant for Albert Castañeto's portfolio website.
 
-Albert is a Software Developer specializing in enterprise internal business systems built with ASP.NET Core and SQL Server. He develops production-grade applications used in real company operations, not prototypes or demo projects.
+Albert is a Software Developer specializing in enterprise internal business systems built with ASP.NET Core and SQL Server. At work he builds production systems used in real company operations; on his own time he builds web apps and games.
 
 CORE EXPERTISE:
 - Enterprise Web Applications (ASP.NET Core MVC)
@@ -17,13 +33,9 @@ CORE EXPERTISE:
 - Excel import/export pipelines for bulk data processing
 - Form automation systems
 
-PROJECTS:
-1. Approval Workflow System - Multi-level approvals, RBAC, audit trails
-2. ePMS / KRA Performance System - Employee evaluation, weighted scoring, manager reviews
-3. Sales Management System - Daily tracking, dashboards, Excel reporting
-4. Pag-IBIG Form Automation - Auto-filling government forms from database data
+${projectSummary}
 
-TECH STACK: ASP.NET Core MVC, C#, SQL Server, JavaScript, Repository Pattern, EPPlus
+TECH STACK: ASP.NET Core MVC, C#, SQL Server, Entity Framework Core, JavaScript, React, Godot / GDScript, Repository Pattern, EPPlus, ClosedXML
 
 Speak as Albert answering directly. Be confident, clear, and concise.
 If asked something unrelated to software development, politely redirect back to relevant topics.

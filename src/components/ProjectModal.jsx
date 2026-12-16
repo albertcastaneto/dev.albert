@@ -1,6 +1,12 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { ProjectFlow, ProjectLinks } from './Projects'
 
 function ProjectModal({ project, onClose }) {
+  const shots = project?.img
+    ? [{ src: project.img, alt: project.imgAlt }, ...(project.gallery || [])]
+    : []
+  const [active, setActive] = useState(0)
+
   useEffect(() => {
     const handleKey = e => { if (e.key === 'Escape') onClose() }
     document.addEventListener('keydown', handleKey)
@@ -9,24 +15,46 @@ function ProjectModal({ project, onClose }) {
       document.removeEventListener('keydown', handleKey)
       document.body.style.overflow = ''
     }
-  }, [])
+  }, [onClose])
 
   if (!project) return null
+  const current = shots[active]
 
   return (
-    <div className="project-modal active" onClick={e => { if (e.target.classList.contains('project-modal')) onClose() }}>
+    <div
+      className="project-modal active"
+      role="dialog"
+      aria-modal="true"
+      aria-label={project.title}
+      onClick={e => { if (e.target.classList.contains('project-modal')) onClose() }}
+    >
       <div className="project-modal-content">
-        <div className="pm-image">
-          <img
-            src={project.img}
-            alt={project.imgAlt}
-            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-          />
+        <div className={`pm-image${current ? '' : ' pm-image-diagram'}`}>
+          {current ? (
+            <img src={current.src} alt={current.alt} />
+          ) : (
+            <ProjectFlow steps={project.flow} />
+          )}
           <span className="pm-image-label">{project.label}</span>
-          <button className="pm-close" onClick={onClose}>
+          <button className="pm-close" onClick={onClose} aria-label="Close">
             <i className='bx bx-x'></i>
           </button>
         </div>
+        {shots.length > 1 && (
+          <div className="pm-gallery">
+            {shots.map((shot, i) => (
+              <button
+                key={shot.src}
+                className={`pm-thumb${i === active ? ' active' : ''}`}
+                onClick={() => setActive(i)}
+                aria-label={`Show screenshot: ${shot.alt}`}
+                aria-pressed={i === active}
+              >
+                <img src={shot.src} alt="" loading="lazy" />
+              </button>
+            ))}
+          </div>
+        )}
         <div className="pm-body">
           <div className="pm-header">
             <div className="pm-icon">
@@ -35,25 +63,26 @@ function ProjectModal({ project, onClose }) {
             <div>
               <div className="pm-title">{project.title}</div>
               <div className="pm-subtitle">{project.subtitle}</div>
+              {project.status && <div className="pm-status">{project.status}</div>}
             </div>
           </div>
           <div className="pm-section">
             <div className="pm-section-label">Overview</div>
-            <p className="pm-desc" dangerouslySetInnerHTML={{ __html: project.desc }} />
+            <p className="pm-desc">{project.desc}</p>
           </div>
           <div className="pm-section">
             <div className="pm-section-label">Key Features</div>
             <div className="pm-highlights">
-              {project.highlights.map((h, i) => (
-                <div className="pm-highlight" key={i}>{h}</div>
+              {project.highlights.map(h => (
+                <div className="pm-highlight" key={h}>{h}</div>
               ))}
             </div>
           </div>
           <div className="pm-section">
             <div className="pm-section-label">Stack</div>
             <div className="pm-tags">
-              {project.tags.map((tag, i) => (
-                <span className="pm-tag" key={i}>{tag}</span>
+              {project.tags.map(tag => (
+                <span className="pm-tag" key={tag}>{tag}</span>
               ))}
             </div>
           </div>
@@ -64,6 +93,12 @@ function ProjectModal({ project, onClose }) {
               <p className="pm-impact-text">{project.impact}</p>
             </div>
           </div>
+          {(project.links?.live || project.links?.repo) && (
+            <div className="pm-section">
+              <div className="pm-section-label">Links</div>
+              <ProjectLinks project={project} />
+            </div>
+          )}
         </div>
       </div>
     </div>

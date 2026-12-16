@@ -48,7 +48,6 @@
 
         /* MESH BG */
         .mesh-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
-        .world-3d { position: fixed; inset: 0; z-index: -1; pointer-events: none; animation: fadeIn 1.2s ease both; }
         .mesh-orb { position: absolute; border-radius: 50%; filter: blur(100px); animation: orbFloat 12s ease-in-out infinite; }
         .orb-1 { width: 600px; height: 600px; top: -200px; right: -100px; background: radial-gradient(circle,rgba(79,142,247,.12),transparent 70%); animation-delay: 0s; }
         .orb-2 { width: 500px; height: 500px; bottom: -100px; left: -100px; background: radial-gradient(circle,rgba(245,158,11,.08),transparent 70%); animation-delay: -4s; }
@@ -165,19 +164,15 @@
             align-items: center;
             padding: clamp(100px, 14vh, 140px) var(--gutter) clamp(60px, 8vh, 100px);
             position: relative; overflow: hidden;
-            --hx: 0; --hy: 0;
-            perspective: 1200px;
         }
-        /* The photo is its own layer so it can move in 3D behind the text */
+        /* The photo is its own layer: it eases in on load and drifts slower than the page on scroll */
         .hero-photo {
             position: absolute; inset: -5%;
             background-image: var(--hero-bg);
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
-            transform: translate3d(calc(var(--hx) * -36px), calc(var(--hy) * -24px), 0) scale(1.06)
-                       rotateY(calc(var(--hx) * -3deg)) rotateX(calc(var(--hy) * 2deg));
-            transition: transform .6s cubic-bezier(.2,.8,.2,1);
+            will-change: transform;
             -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
                     mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
             z-index: 0;
@@ -196,14 +191,6 @@
         .hero-content {
             position: relative; z-index: 2;
             max-width: 720px; width: 100%;
-            transform-style: preserve-3d;
-            transform: rotateY(calc(var(--hx) * 7deg)) rotateX(calc(var(--hy) * -5deg));
-            transition: transform .6s cubic-bezier(.2,.8,.2,1);
-        }
-        .hero h1 { transform: translateZ(60px); }
-        .hero .cta-group { transform: translateZ(40px); }
-        @media (prefers-reduced-motion: reduce) {
-            .hero-photo, .hero-content { transform: none; }
         }
 
         .hero-eyebrow {
@@ -387,11 +374,11 @@
         #projects {
             padding: var(--space-2xl) 0;
             border-top: 1px solid var(--border);
-            background: color-mix(in srgb, var(--bg2) 55%, transparent);
+            background: var(--bg2);
         }
         .projects-header { padding: 0 var(--gutter); margin-bottom: 48px; }
 
-        .projects-track-wrap { overflow: hidden; position: relative; perspective: 1400px; padding-top: 24px; }
+        .projects-track-wrap { overflow: hidden; position: relative; padding-top: 12px; }
         .projects-track {
             display: flex; gap: 24px;
             padding: 0 var(--gutter) 36px;
@@ -412,24 +399,24 @@
             background: linear-gradient(135deg,rgba(245,158,11,.04),transparent);
             opacity: 0; transition: .3s; pointer-events: none;
         }
-        .project-card {
-            --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 0%; --cf: 0deg; --cz: 0px;
-            transform: perspective(1000px) translateZ(var(--cz)) rotateX(var(--rx)) rotateY(calc(var(--ry) + var(--cf)));
-            transform-style: preserve-3d; will-change: transform;
-            transition: border-color .3s, box-shadow .3s, transform .35s cubic-bezier(.2,.8,.2,1);
-        }
-        .project-card::before {
-            content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none;
-            background: radial-gradient(circle at var(--gx) var(--gy), rgba(255,255,255,.09), transparent 45%);
-            opacity: 0; transition: opacity .3s;
-        }
-        .project-card:hover::before { opacity: 1; }
+        .project-card { transition: border-color .3s, box-shadow .3s, transform .4s cubic-bezier(.2,.8,.2,1); }
         .project-card:hover {
-            border-color: rgba(245,158,11,.35); box-shadow: 0 24px 60px rgba(0,0,0,.45);
-            transform: perspective(1000px) translateZ(var(--cz)) rotateX(var(--rx)) rotateY(calc(var(--ry) + var(--cf))) translateY(-6px);
+            border-color: rgba(245,158,11,.35); box-shadow: 0 24px 60px rgba(0,0,0,.4);
+            transform: translateY(-6px);
         }
+        .project-img img { transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+        .project-card:hover .project-img img { transform: scale(1.05); }
+        /* Spotlight: a soft glow and a lit border follow the mouse across a card */
+        .project-card, .service-card, .stat-box { --gx: 50%; --gy: 0%; }
+        .project-card::before, .service-card::after, .stat-box::after {
+            content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+            border-radius: inherit;
+            background: radial-gradient(380px circle at var(--gx) var(--gy), rgba(245,158,11,.10), transparent 60%);
+            opacity: 0; transition: opacity .35s;
+        }
+        .project-card:hover::before, .service-card:hover::after, .stat-box:hover::after { opacity: 1; }
         @media (prefers-reduced-motion: reduce) {
-            .project-card, .project-card:hover { transform: none; }
+            .project-card:hover, .project-card:hover .project-img img { transform: none; }
         }
         .project-card:hover::after { opacity: 1; }
 
@@ -516,6 +503,7 @@
             display: grid;
             grid-template-columns: repeat(3, 390px);
             gap: 24px;
+            padding: 0 var(--gutter);
         }
         .web-project-card .project-card { width: 100%; }
 
@@ -716,7 +704,7 @@
         }
 
         /* SERVICES */
-        #services { border-top: 1px solid var(--border); background: color-mix(in srgb, var(--bg2) 55%, transparent); }
+        #services { border-top: 1px solid var(--border); background: var(--bg2); }
 
         .services-grid {
             display: grid;
@@ -745,14 +733,8 @@
             opacity: 0; transition: opacity .3s;
         }
         .service-card:hover { border-color: rgba(245,158,11,.3); box-shadow: 0 12px 40px rgba(0,0,0,.35); }
-        /* Tilt toward the mouse (set by Reveal3D) */
-        .service-card, .stat-box {
-            --rx: 0deg; --ry: 0deg;
-            transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
-            transition: border-color .28s, box-shadow .28s, background .25s, transform .35s cubic-bezier(.2,.8,.2,1);
-        }
-        .service-card:hover { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(14px); }
-        .stats-row { perspective: 900px; }
+        .service-card:hover { transform: translateY(-4px); }
+        .stat-box { position: relative; }
         .service-card:hover::before { opacity: 1; }
 
         .service-icon-wrap {
@@ -805,7 +787,7 @@
         #contact {
             text-align: center;
             border-top: 1px solid var(--border);
-            background: color-mix(in srgb, var(--bg2) 55%, transparent);
+            background: var(--bg2);
             padding: var(--space-2xl) var(--gutter) 120px;
         }
         .contact-inner { max-width: 660px; margin: 0 auto; }
@@ -1136,6 +1118,17 @@
 
         .gsap-hero-badge, .gsap-hero-line, .gsap-hero-sub,
         .gsap-hero-desc, .gsap-hero-cta, .gsap-hero-img { opacity: 0; }
+
+        /* The fixed sidebar is 40px wide at left 20px: keep content clear of it */
+        @media (min-width: 901px) {
+            :root { --gutter-l: max(var(--gutter), 100px); }
+            section, .hero, footer { padding-left: var(--gutter-l); }
+            #projects { padding-left: 0; }
+            .projects-header, .projects-track, .web-projects-grid { padding-left: var(--gutter-l); }
+        }
+
+        /* Each hero line wipes in on its own */
+        .hero h1 > span { display: block; }
 
         /* RESPONSIVE */
         @media (max-width: 1024px) {

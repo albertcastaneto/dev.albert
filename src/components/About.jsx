@@ -7,9 +7,9 @@ gsap.registerPlugin(ScrollTrigger)
 function About() {
   useEffect(() => {
     gsap.fromTo('.stat-box',
-      { opacity: 0, y: 40, rotateY: -35, z: -120, transformPerspective: 900 },
+      { opacity: 0, y: 30 },
       {
-        opacity: 1, y: 0, rotateY: 0, z: 0, stagger: .1, duration: .9, ease: 'expo.out', clearProps: 'transform',
+        opacity: 1, y: 0, stagger: .1, duration: .7, ease: 'power2.out',
         scrollTrigger: { trigger: '.stats-row', start: 'top 85%', toggleActions: 'play none none none' }
       }
     )
@@ -34,8 +34,7 @@ function About() {
       gsap.set(item, { opacity: 1, x: 0 })
       gsap.from(item, {
         scrollTrigger: { trigger: item, start: 'top 95%', toggleActions: 'play none none none' },
-        opacity: 0, x: -40, rotateY: 30, transformPerspective: 900, transformOrigin: '0% 50%',
-        duration: .9, delay: i * .1, ease: 'expo.out', clearProps: 'transform'
+        opacity: 0, x: -40, duration: .8, delay: i * .1, ease: 'power2.out'
       })
     })
 

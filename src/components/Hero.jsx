@@ -9,28 +9,13 @@ function Hero({ onResumeClick }) {
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } })
       tl
         .to('.gsap-hero-badge', { opacity: 1, y: 0, duration: .6, delay: .2 }, 0)
-        .fromTo('.gsap-hero-line', { opacity: 0, y: 60, skewY: 4 }, { opacity: 1, y: 0, skewY: 0, duration: .9, stagger: .12 }, 0.3)
+        .fromTo('.gsap-hero-line', { opacity: 0, yPercent: 60, clipPath: 'inset(0 0 100% 0)' }, { opacity: 1, yPercent: 0, clipPath: 'inset(0 0 0% 0)', duration: 1.1, stagger: .12, ease: 'expo.out', clearProps: 'clipPath,transform' }, 0.3)
         .to('.gsap-hero-sub',  { opacity: 1, y: 0, duration: .6 }, 0.7)
         .to('.gsap-hero-desc', { opacity: 1, y: 0, duration: .7 }, 0.85)
         .to('.gsap-hero-cta',  { opacity: 1, y: 0, duration: .6 }, 1.0)
     }, sectionRef)
 
-    // 3D parallax: the photo drifts against the mouse, the text turns toward it
-    const section = sectionRef.current
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const onMove = e => {
-      if (reduced || e.pointerType !== 'mouse') return
-      const x = e.clientX / window.innerWidth - 0.5
-      const y = e.clientY / window.innerHeight - 0.5
-      section.style.setProperty('--hx', x.toFixed(3))
-      section.style.setProperty('--hy', y.toFixed(3))
-    }
-    window.addEventListener('pointermove', onMove, { passive: true })
-
-    return () => {
-      ctx.revert()
-      window.removeEventListener('pointermove', onMove)
-    }
+    return () => ctx.revert()
   }, [])
 
   return (

@@ -188,6 +188,32 @@ const projects = [
     status: 'Live demo',
     links: { live: 'https://project-obscura.vercel.app/', repo: GITHUB + 'Project-Obscura' },
   },
+  {
+    id: 'verdana',
+    section: 'websites',
+    label: 'Business Website',
+    img: '/projects/verdana.jpg',
+    imgAlt: 'Verdana Studio home page: "Spaces that feel like you"',
+    gallery: [
+      { src: '/projects/verdana-work.jpg', alt: 'Featured Work section with three project cards' },
+      { src: '/projects/verdana-project.jpg', alt: 'Project detail dialog with year, scope, area and status' },
+      { src: '/projects/verdana-booking.jpg', alt: 'Discovery-call booking form with date and time slots' },
+    ],
+    icon: 'bx-palette',
+    title: 'Project Verdana',
+    subtitle: 'Interior Design Studio Site · Vue · Vuetify',
+    desc: 'A calm, editorial website for a fictional interior design studio: services, featured projects, the studio story, an enquiry form and a discovery-call booking flow.',
+    highlights: [
+      'Elegant serif and sans type pairing with a warm, restrained palette',
+      'Project and service dialogs driven from data, not hard-coded pages',
+      'Contact form and a booking flow with date picker and time slots',
+      'Responsive layout with a mobile navigation drawer',
+    ],
+    tags: ['Vue', 'Vuetify', 'HTML5', 'CSS3', 'Responsive Design'],
+    impact: 'Shows design sense for a client-facing business site, not just internal tools.',
+    status: 'Live demo',
+    links: { live: 'https://project-verdana.vercel.app/' },
+  },
 
   // ── Games and side projects ──────────────────────────────────────────────
   {

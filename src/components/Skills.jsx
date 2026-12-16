@@ -62,8 +62,8 @@ function Skills() {
           })
           rows.forEach((row, i) => {
             gsap.fromTo(row,
-              { opacity: 0, x: 30, rotateY: -30, transformPerspective: 900, transformOrigin: '100% 50%' },
-              { opacity: 1, x: 0, rotateY: 0, duration: .8, delay: i * .1, ease: 'expo.out', clearProps: 'transform' }
+              { opacity: 0, x: 30 },
+              { opacity: 1, x: 0, duration: .7, delay: i * .1, ease: 'power2.out' }
             )
           })
         }

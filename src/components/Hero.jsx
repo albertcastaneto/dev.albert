@@ -1,5 +1,7 @@
-import { useEffect, useRef } from 'react'
+import { lazy, Suspense, useEffect, useRef } from 'react'
 import gsap from 'gsap'
+
+const HeroScene = lazy(() => import('./HeroScene'))
 
 function Hero({ onResumeClick }) {
   const sectionRef = useRef(null)
@@ -20,6 +22,9 @@ function Hero({ onResumeClick }) {
 
   return (
     <section id="hero" className="hero" ref={sectionRef}>
+      <Suspense fallback={null}>
+        <HeroScene />
+      </Suspense>
       <div className="hero-content">
         <div className="hero-badge gsap-hero-badge">
           <div className="badge-dot"></div> Available for work

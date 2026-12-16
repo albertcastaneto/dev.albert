@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react'
 import { ProjectFlow, ProjectLinks } from './Projects'
 
 function ProjectModal({ project, onClose }) {
-  const shots = project?.img
-    ? [{ src: project.img, alt: project.imgAlt }, ...(project.gallery || [])]
-    : []
+  // First slide: the screenshot, or the flow diagram for confidential systems
+  const shots = [
+    project?.img ? { src: project.img, alt: project.imgAlt } : { flow: true, alt: 'How it works' },
+    ...(project?.gallery || []),
+  ]
   const [active, setActive] = useState(0)
 
   useEffect(() => {
@@ -29,11 +31,11 @@ function ProjectModal({ project, onClose }) {
       onClick={e => { if (e.target.classList.contains('project-modal')) onClose() }}
     >
       <div className="project-modal-content">
-        <div className={`pm-image${current ? '' : ' pm-image-diagram'}`}>
-          {current ? (
-            <img src={current.src} alt={current.alt} />
-          ) : (
+        <div className={`pm-image${current.flow ? ' pm-image-diagram' : ''}`}>
+          {current.flow ? (
             <ProjectFlow steps={project.flow} />
+          ) : (
+            <img src={current.src} alt={current.alt} />
           )}
           <span className="pm-image-label">{project.label}</span>
           <button className="pm-close" onClick={onClose} aria-label="Close">
@@ -44,13 +46,15 @@ function ProjectModal({ project, onClose }) {
           <div className="pm-gallery">
             {shots.map((shot, i) => (
               <button
-                key={shot.src}
+                key={shot.src || 'flow'}
                 className={`pm-thumb${i === active ? ' active' : ''}`}
                 onClick={() => setActive(i)}
                 aria-label={`Show screenshot: ${shot.alt}`}
                 aria-pressed={i === active}
               >
-                <img src={shot.src} alt="" loading="lazy" />
+                {shot.flow
+                  ? <span className="pm-thumb-flow"><i className="bx bx-git-merge"></i> Flow</span>
+                  : <img src={shot.src} alt="" loading="lazy" />}
               </button>
             ))}
           </div>

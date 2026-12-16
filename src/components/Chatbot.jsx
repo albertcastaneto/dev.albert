@@ -4,9 +4,8 @@ import projects from '../data/projects'
 const apiKey = import.meta.env.VITE_GROQ_API_KEY
 
 const sectionTitles = {
-  featured: 'FEATURED PROJECTS',
-  more: 'MORE PROJECTS',
-  professional: 'PROFESSIONAL WORK (built at work; confidential, so no screenshots or code can be shared)',
+  featured: 'FEATURED WEB APPS (his main focus; items with status "Internal system · confidential" were built for his employer, so no screenshots or code can be shared)',
+  more: 'GAMES AND SIDE PROJECTS',
 }
 
 const projectSummary = Object.entries(sectionTitles)

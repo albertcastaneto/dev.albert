@@ -7,7 +7,6 @@ gsap.registerPlugin(ScrollTrigger)
 
 const featuredProjects = projects.filter(p => p.section === 'featured')
 const moreProjects = projects.filter(p => p.section === 'more')
-const professionalProjects = projects.filter(p => p.section === 'professional')
 
 export function ProjectFlow({ steps }) {
   return (
@@ -45,11 +44,34 @@ export function ProjectLinks({ project }) {
   )
 }
 
+const canTilt = typeof window !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+// Tilt the card toward the mouse, with a glare that follows it
+function tilt(e) {
+  if (!canTilt || e.pointerType !== 'mouse') return
+  const el = e.currentTarget
+  const r = el.getBoundingClientRect()
+  const x = (e.clientX - r.left) / r.width
+  const y = (e.clientY - r.top) / r.height
+  el.style.setProperty('--ry', `${(x - 0.5) * 8}deg`)
+  el.style.setProperty('--rx', `${(0.5 - y) * 6}deg`)
+  el.style.setProperty('--gx', `${x * 100}%`)
+  el.style.setProperty('--gy', `${y * 100}%`)
+}
+
+function untilt(e) {
+  const el = e.currentTarget
+  el.style.setProperty('--rx', '0deg')
+  el.style.setProperty('--ry', '0deg')
+}
+
 function ProjectCard({ project, onClick }) {
   return (
     <div
       className="project-card"
       onClick={onClick}
+      onPointerMove={tilt}
+      onPointerLeave={untilt}
       onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick() } }}
       role="button"
       tabIndex={0}
@@ -151,7 +173,11 @@ function Projects({ onProjectClick }) {
       {/* ── Featured ── */}
       <div className="projects-header">
         <p className="section-eyebrow">Selected Work</p>
-        <h2 className="section-title" style={{ marginBottom: 0 }}>Featured Projects</h2>
+        <h2 className="section-title" style={{ marginBottom: '12px' }}>Featured Web Apps</h2>
+        <p className="projects-note">
+          Web applications are my main work. Systems built for my employer are confidential,
+          so they are shown as a diagram of how they work instead of screenshots.
+        </p>
       </div>
 
       <div className="projects-track-wrap">
@@ -175,29 +201,11 @@ function Projects({ onProjectClick }) {
       {/* ── More projects ── */}
       <div className="projects-header" style={{ marginTop: '72px' }}>
         <p className="section-eyebrow">Also built</p>
-        <h2 className="section-title" style={{ marginBottom: '32px' }}>More Projects</h2>
+        <h2 className="section-title" style={{ marginBottom: '32px' }}>Games &amp; Side Projects</h2>
       </div>
 
       <div className="web-projects-grid" style={{ padding: '0 var(--gutter)' }}>
         {moreProjects.map(project => (
-          <div key={project.id} className="web-project-card">
-            <ProjectCard project={project} onClick={() => onProjectClick(project)} />
-          </div>
-        ))}
-      </div>
-
-      {/* ── Professional work ── */}
-      <div className="projects-header" style={{ marginTop: '72px' }}>
-        <p className="section-eyebrow">At work</p>
-        <h2 className="section-title" style={{ marginBottom: '12px' }}>Professional Work</h2>
-        <p className="projects-note">
-          Internal systems built for my employer. The code and screens are confidential,
-          so these are described rather than shown.
-        </p>
-      </div>
-
-      <div className="web-projects-grid" style={{ padding: '0 var(--gutter)' }}>
-        {professionalProjects.map(project => (
           <div key={project.id} className="web-project-card">
             <ProjectCard project={project} onClick={() => onProjectClick(project)} />
           </div>

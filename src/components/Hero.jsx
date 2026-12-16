@@ -1,7 +1,5 @@
-import { lazy, Suspense, useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
-
-const HeroScene = lazy(() => import('./HeroScene'))
 
 function Hero({ onResumeClick }) {
   const sectionRef = useRef(null)
@@ -17,14 +15,27 @@ function Hero({ onResumeClick }) {
         .to('.gsap-hero-cta',  { opacity: 1, y: 0, duration: .6 }, 1.0)
     }, sectionRef)
 
-    return () => ctx.revert()
+    // 3D parallax: the photo drifts against the mouse, the text turns toward it
+    const section = sectionRef.current
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const onMove = e => {
+      if (reduced || e.pointerType !== 'mouse') return
+      const x = e.clientX / window.innerWidth - 0.5
+      const y = e.clientY / window.innerHeight - 0.5
+      section.style.setProperty('--hx', x.toFixed(3))
+      section.style.setProperty('--hy', y.toFixed(3))
+    }
+    window.addEventListener('pointermove', onMove, { passive: true })
+
+    return () => {
+      ctx.revert()
+      window.removeEventListener('pointermove', onMove)
+    }
   }, [])
 
   return (
     <section id="hero" className="hero" ref={sectionRef}>
-      <Suspense fallback={null}>
-        <HeroScene />
-      </Suspense>
+      <div className="hero-photo" aria-hidden="true"></div>
       <div className="hero-content">
         <div className="hero-badge gsap-hero-badge">
           <div className="badge-dot"></div> Available for work

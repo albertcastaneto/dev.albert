@@ -48,6 +48,7 @@
 
         /* MESH BG */
         .mesh-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+        .world-3d { position: fixed; inset: 0; z-index: -1; pointer-events: none; animation: fadeIn 1.2s ease both; }
         .mesh-orb { position: absolute; border-radius: 50%; filter: blur(100px); animation: orbFloat 12s ease-in-out infinite; }
         .orb-1 { width: 600px; height: 600px; top: -200px; right: -100px; background: radial-gradient(circle,rgba(79,142,247,.12),transparent 70%); animation-delay: 0s; }
         .orb-2 { width: 500px; height: 500px; bottom: -100px; left: -100px; background: radial-gradient(circle,rgba(245,158,11,.08),transparent 70%); animation-delay: -4s; }
@@ -164,10 +165,22 @@
             align-items: center;
             padding: clamp(100px, 14vh, 140px) var(--gutter) clamp(60px, 8vh, 100px);
             position: relative; overflow: hidden;
+            --hx: 0; --hy: 0;
+            perspective: 1200px;
         }
-        .hero-scene {
-            position: absolute; inset: 0; z-index: 0; pointer-events: none;
-            animation: fadeIn 1.2s ease .3s both;
+        /* The photo is its own layer so it can move in 3D behind the text */
+        .hero-photo {
+            position: absolute; inset: -5%;
+            background-image: var(--hero-bg);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            transform: translate3d(calc(var(--hx) * -36px), calc(var(--hy) * -24px), 0) scale(1.06)
+                       rotateY(calc(var(--hx) * -3deg)) rotateX(calc(var(--hy) * 2deg));
+            transition: transform .6s cubic-bezier(.2,.8,.2,1);
+            -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+                    mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
+            z-index: 0;
         }
         .hero::before {
             content: '';
@@ -175,14 +188,22 @@
             background: linear-gradient(
                 to right,
                 var(--hero-grad-a) 0%,
-                var(--hero-grad-a) 22%,
-                var(--hero-grad-b) 62%
+                var(--hero-grad-a) 38%,
+                var(--hero-grad-b) 100%
             );
             pointer-events: none; z-index: 1;
         }
         .hero-content {
             position: relative; z-index: 2;
             max-width: 720px; width: 100%;
+            transform-style: preserve-3d;
+            transform: rotateY(calc(var(--hx) * 7deg)) rotateX(calc(var(--hy) * -5deg));
+            transition: transform .6s cubic-bezier(.2,.8,.2,1);
+        }
+        .hero h1 { transform: translateZ(60px); }
+        .hero .cta-group { transform: translateZ(40px); }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-photo, .hero-content { transform: none; }
         }
 
         .hero-eyebrow {
@@ -366,11 +387,11 @@
         #projects {
             padding: var(--space-2xl) 0;
             border-top: 1px solid var(--border);
-            background: var(--bg2);
+            background: color-mix(in srgb, var(--bg2) 55%, transparent);
         }
         .projects-header { padding: 0 var(--gutter); margin-bottom: 48px; }
 
-        .projects-track-wrap { overflow: hidden; position: relative; }
+        .projects-track-wrap { overflow: hidden; position: relative; perspective: 1400px; padding-top: 24px; }
         .projects-track {
             display: flex; gap: 24px;
             padding: 0 var(--gutter) 36px;
@@ -392,8 +413,8 @@
             opacity: 0; transition: .3s; pointer-events: none;
         }
         .project-card {
-            --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 0%;
-            transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
+            --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 0%; --cf: 0deg; --cz: 0px;
+            transform: perspective(1000px) translateZ(var(--cz)) rotateX(var(--rx)) rotateY(calc(var(--ry) + var(--cf)));
             transform-style: preserve-3d; will-change: transform;
             transition: border-color .3s, box-shadow .3s, transform .35s cubic-bezier(.2,.8,.2,1);
         }
@@ -405,7 +426,7 @@
         .project-card:hover::before { opacity: 1; }
         .project-card:hover {
             border-color: rgba(245,158,11,.35); box-shadow: 0 24px 60px rgba(0,0,0,.45);
-            transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-6px);
+            transform: perspective(1000px) translateZ(var(--cz)) rotateX(var(--rx)) rotateY(calc(var(--ry) + var(--cf))) translateY(-6px);
         }
         @media (prefers-reduced-motion: reduce) {
             .project-card, .project-card:hover { transform: none; }
@@ -695,7 +716,7 @@
         }
 
         /* SERVICES */
-        #services { border-top: 1px solid var(--border); background: var(--bg2); }
+        #services { border-top: 1px solid var(--border); background: color-mix(in srgb, var(--bg2) 55%, transparent); }
 
         .services-grid {
             display: grid;
@@ -723,7 +744,15 @@
             background: linear-gradient(90deg, var(--amber), transparent);
             opacity: 0; transition: opacity .3s;
         }
-        .service-card:hover { border-color: rgba(245,158,11,.3); box-shadow: 0 12px 40px rgba(0,0,0,.35); transform: translateY(-3px); }
+        .service-card:hover { border-color: rgba(245,158,11,.3); box-shadow: 0 12px 40px rgba(0,0,0,.35); }
+        /* Tilt toward the mouse (set by Reveal3D) */
+        .service-card, .stat-box {
+            --rx: 0deg; --ry: 0deg;
+            transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+            transition: border-color .28s, box-shadow .28s, background .25s, transform .35s cubic-bezier(.2,.8,.2,1);
+        }
+        .service-card:hover { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateZ(14px); }
+        .stats-row { perspective: 900px; }
         .service-card:hover::before { opacity: 1; }
 
         .service-icon-wrap {
@@ -776,7 +805,7 @@
         #contact {
             text-align: center;
             border-top: 1px solid var(--border);
-            background: var(--bg2);
+            background: color-mix(in srgb, var(--bg2) 55%, transparent);
             padding: var(--space-2xl) var(--gutter) 120px;
         }
         .contact-inner { max-width: 660px; margin: 0 auto; }

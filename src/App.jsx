@@ -1,6 +1,10 @@
-import { useState } from 'react'
+import { lazy, Suspense, useState } from 'react'
 import Chatbot from './components/Chatbot'
 import MeshBackground from './components/MeshBackground'
+import Reveal3D from './components/Reveal3D'
+
+// The 3D space behind the page loads on its own; the orbs show until it is ready (or without WebGL)
+const World3D = lazy(() => import('./components/World3D'))
 import PageLoader from './components/PageLoader'
 import MobileMenu from './components/MobileMenu'
 import ThemeToggle from './components/ThemeToggle'
@@ -27,6 +31,10 @@ function App() {
       <ThemeToggle />
       <ScrollProgress />
       <MeshBackground />
+      <Suspense fallback={null}>
+        <World3D />
+      </Suspense>
+      <Reveal3D />
       <SidebarNav />
       <Hero onResumeClick={() => setResumeOpen(true)} />
       <About />

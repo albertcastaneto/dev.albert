@@ -124,6 +124,24 @@ function Projects({ onProjectClick }) {
     let isDragging = false
     let startX, scrollLeft
 
+    // Coverflow: cards turn toward the centre of the track and recede as they move away from it
+    const coverflow = () => {
+      const wrapBox = trackWrap.getBoundingClientRect()
+      const mid = wrapBox.left + wrapBox.width / 2
+      track.querySelectorAll('.project-card').forEach(card => {
+        const box = card.getBoundingClientRect()
+        const d = Math.max(-1.5, Math.min(1.5, (box.left + box.width / 2 - mid) / wrapBox.width))
+        card.style.setProperty('--cf', `${(-d * 28).toFixed(2)}deg`)
+        card.style.setProperty('--cz', `${(-Math.abs(d) * 120).toFixed(1)}px`)
+      })
+    }
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!reduced) {
+      coverflow()
+      trackWrap.addEventListener('scroll', coverflow, { passive: true })
+      window.addEventListener('resize', coverflow)
+    }
+
     const onMouseDown = e => {
       isDragging = true
       hasDragged.current = false
@@ -164,6 +182,8 @@ function Projects({ onProjectClick }) {
       track.removeEventListener('mousemove', onMouseMove)
       track.removeEventListener('touchstart', onTouchStart)
       track.removeEventListener('touchmove', onTouchMove)
+      trackWrap.removeEventListener('scroll', coverflow)
+      window.removeEventListener('resize', coverflow)
       ScrollTrigger.getAll().forEach(t => t.kill())
     }
   }, [])

@@ -10,7 +10,8 @@ function Services() {
       gsap.set(card, { opacity: 1, y: 0 })
       gsap.from(card, {
         scrollTrigger: { trigger: card, start: 'top 95%', toggleActions: 'play none none none' },
-        opacity: 0, y: 40, duration: .8, delay: i * .12, ease: 'power2.out'
+        opacity: 0, y: 60, rotateX: -40, z: -120, transformPerspective: 900, transformOrigin: '50% 100%',
+        duration: 1, delay: i * .12, ease: 'expo.out', clearProps: 'transform'
       })
     })
     return () => ScrollTrigger.getAll().forEach(t => t.kill())

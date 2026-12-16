@@ -73,6 +73,14 @@ const projects = [
     id: 'epms',
     section: 'featured',
     label: 'Enterprise Web App',
+    img: '/projects/epms.jpg',
+    imgAlt: 'ePMS dashboard: review cycle settings and employees per KRA status',
+    gallery: [
+      { src: '/projects/epms-kra.jpg', alt: 'KRA viewer: weighted goals and items with targets per company, actuals and scores' },
+      { src: '/projects/epms-monitoring.jpg', alt: 'Monitoring: every employee\'s status and scores, with filters and promotion tagging' },
+      { src: '/projects/epms-bellcurve.jpg', alt: 'Bell curve of final ratings and the status breakdown' },
+      { flow: true, alt: 'How it works' },
+    ],
     icon: 'bx-bar-chart-square',
     title: 'ePMS / KRA Performance System',
     subtitle: 'Performance Management · ASP.NET Core · SignalR',
@@ -87,7 +95,7 @@ const projects = [
     ],
     tags: ['ASP.NET Core', 'C#', 'SQL Server', 'SignalR', 'Repository Pattern'],
     impact: 'Runs real review cycles for employees across the organisation.',
-    status: 'Internal system · confidential',
+    status: 'Internal system · shown with made-up data',
   },
   {
     id: 'lms',

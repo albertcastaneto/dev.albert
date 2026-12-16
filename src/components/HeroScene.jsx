@@ -6,8 +6,8 @@ import * as THREE from 'three'
 const PANELS = [
   { src: '/projects/school-of-fish.jpg', pos: [0.2, 0.55, 0], rot: [0.04, -0.38, 0.02], scale: 1.15 },
   { src: '/projects/resell-tracker.jpg', pos: [1.55, -0.75, -1.1], rot: [-0.05, -0.5, -0.03], scale: 0.95 },
-  { src: '/projects/tanglaw.jpg', pos: [-1.25, -0.9, -0.6], rot: [0.06, -0.22, 0.03], scale: 0.85 },
-  { src: '/projects/school-of-fish-myfish.jpg', pos: [1.9, 1.35, -2.2], rot: [0.02, -0.55, 0.02], scale: 0.8 },
+  { src: '/projects/customer-data-hub.jpg', pos: [-1.25, -0.9, -0.6], rot: [0.06, -0.22, 0.03], scale: 0.85 },
+  { src: '/projects/lms.jpg', pos: [1.9, 1.35, -2.2], rot: [0.02, -0.55, 0.02], scale: 0.8 },
 ]
 const PANEL_W = 2.4
 const PANEL_H = PANEL_W * 0.5625

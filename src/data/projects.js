@@ -1,8 +1,9 @@
 // Every project here is a real repository. Screenshots in /public/projects were captured
 // from the running apps with demo data (no generated or mock-up images).
 //
-// section:  'featured' (web apps, drag track) or 'more' (games and side projects, grid).
-//           Confidential work systems have no img: a flow diagram is shown instead.
+// section:  'featured' (web apps, drag track), 'websites' or 'more' (games and side projects).
+//           Work systems are shown with made-up data and no client branding; one with no img
+//           shows its flow diagram instead. A gallery item { flow: true } is that diagram as a slide.
 // links:    live = public demo, repo = public GitHub repo; a private repo has neither
 // status:   short badge shown on the card
 // flow:     steps for the diagram shown in place of a screenshot (confidential work)
@@ -42,13 +43,20 @@ const projects = [
     id: 'customer-data-hub',
     section: 'featured',
     label: 'Enterprise Web App',
+    img: '/projects/customer-data-hub.jpg',
+    imgAlt: 'Customer Data Hub dashboard: sales trend and unit status for both companies',
     icon: 'bx-data',
     title: 'Customer Data Hub',
     subtitle: 'Real-Estate Data Platform · ASP.NET Core MVC · SQL Server',
     desc: 'The central hub where the real-estate property and sales data of two incorporated companies is brought together and checked: properties, buyers, sales transactions, credit reviews and payment ledgers, each scoped to its company. Its PIF module fills Pag-IBIG forms straight from the checked data.',
     flow: ['Import sales data', 'Validate & check', 'Properties & buyers', 'Credit review & ledgers', 'PIF forms'],
     gallery: [
+      { src: '/projects/customer-data-hub-sales.jpg', alt: 'Sales transactions for one company' },
+      { src: '/projects/customer-data-hub-units.jpg', alt: 'Property inventory with unit status' },
+      { src: '/projects/customer-data-hub-buyers.jpg', alt: 'Buyer records' },
+      { src: '/projects/customer-data-hub-pif.jpg', alt: 'PIF module: master fields mapped to Pag-IBIG form fields' },
       { src: '/projects/pdf-auto-filler.jpg', alt: 'PIF module (public prototype): one set of data mapped onto several PDF forms' },
+      { flow: true, alt: 'How it works' },
     ],
     highlights: [
       'One data hub for two companies, with company-scoped views, filters and lookups (condo units for one, house models for the other)',
@@ -59,12 +67,12 @@ const projects = [
     ],
     tags: ['ASP.NET Core MVC', 'C#', 'SQL Server', 'EF Core', 'iText 7', 'RBAC'],
     impact: 'One checked source of property, buyer and sales data for both companies.',
-    status: 'Internal system · confidential',
+    status: 'Internal system · shown with made-up data',
   },
   {
     id: 'epms',
     section: 'featured',
-    label: 'Enterprise System',
+    label: 'Enterprise Web App',
     icon: 'bx-bar-chart-square',
     title: 'ePMS / KRA Performance System',
     subtitle: 'Performance Management · ASP.NET Core · SignalR',
@@ -84,7 +92,15 @@ const projects = [
   {
     id: 'lms',
     section: 'featured',
-    label: 'Enterprise System',
+    label: 'Enterprise Web App',
+    img: '/projects/lms.jpg',
+    imgAlt: 'LMS admin home with completions per week and enrolments by status',
+    gallery: [
+      { src: '/projects/lms-journey.jpg', alt: 'A learner\'s dashboard with their learning journey' },
+      { src: '/projects/lms-catalog.jpg', alt: 'Course catalog' },
+      { src: '/projects/lms-calendar.jpg', alt: 'Training calendar with scheduled sessions' },
+      { flow: true, alt: 'How it works' },
+    ],
     icon: 'bx-book-reader',
     title: 'Learning Management System',
     subtitle: 'Corporate Training · ASP.NET Core · Stored Procedures',
@@ -99,7 +115,7 @@ const projects = [
     ],
     tags: ['ASP.NET Core MVC', 'SQL Server', 'Stored Procedures', 'SCORM', 'Background Jobs'],
     impact: 'Every item of the LMS functionality checklist is built; Entra ID and HRIS integration are next.',
-    status: 'Internal system · confidential',
+    status: 'Internal system · shown with sample data',
   },
   {
     id: 'resell-tracker',
@@ -126,9 +142,11 @@ const projects = [
     status: 'Public repo · in progress',
     links: { repo: GITHUB + 'ResellTracker' },
   },
+
+  // ── Websites ─────────────────────────────────────────────────────────────
   {
     id: 'tanglaw',
-    section: 'featured',
+    section: 'websites',
     label: 'CMS Website',
     img: '/projects/tanglaw.jpg',
     imgAlt: 'Tanglaw Infrastructure Partners home page',
@@ -152,7 +170,7 @@ const projects = [
   },
   {
     id: 'obscura',
-    section: 'featured',
+    section: 'websites',
     label: 'Front-End',
     img: '/projects/obscura.jpg',
     imgAlt: 'Project Obscura landing page',

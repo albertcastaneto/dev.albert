@@ -6,6 +6,7 @@ import projects from '../data/projects'
 gsap.registerPlugin(ScrollTrigger)
 
 const featuredProjects = projects.filter(p => p.section === 'featured')
+const websiteProjects = projects.filter(p => p.section === 'websites')
 const moreProjects = projects.filter(p => p.section === 'more')
 
 export function ProjectFlow({ steps }) {
@@ -175,8 +176,8 @@ function Projects({ onProjectClick }) {
         <p className="section-eyebrow">Selected Work</p>
         <h2 className="section-title" style={{ marginBottom: '12px' }}>Featured Web Apps</h2>
         <p className="projects-note">
-          Web applications are my main work. Systems built for my employer are confidential,
-          so they are shown as a diagram of how they work instead of screenshots.
+          Web applications are my main work. Systems built for my employer are shown with made-up
+          data and their company branding removed.
         </p>
       </div>
 
@@ -196,6 +197,20 @@ function Projects({ onProjectClick }) {
       </div>
       <div className="drag-hint">
         <i className='bx bx-right-arrow-alt'></i> Drag to explore &nbsp;·&nbsp; Click any card to view details
+      </div>
+
+      {/* ── Websites ── */}
+      <div className="projects-header" style={{ marginTop: '72px' }}>
+        <p className="section-eyebrow">Sites</p>
+        <h2 className="section-title" style={{ marginBottom: '32px' }}>Websites</h2>
+      </div>
+
+      <div className="web-projects-grid" style={{ padding: '0 var(--gutter)' }}>
+        {websiteProjects.map(project => (
+          <div key={project.id} className="web-project-card">
+            <ProjectCard project={project} onClick={() => onProjectClick(project)} />
+          </div>
+        ))}
       </div>
 
       {/* ── More projects ── */}

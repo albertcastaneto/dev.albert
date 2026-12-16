@@ -34,7 +34,7 @@ const projects = [
       'Load-tested with 1,000 learners; WCAG 2.1 AA checks for every role at desktop and 320px',
     ],
     tags: ['.NET 10', 'ASP.NET Core MVC', 'EF Core', 'SQL Server', 'SignalR', 'PixiJS', 'xUnit'],
-    impact: 'Built solo to pilot-ready, heading to launch as a SaaS: security review, backups, monitoring plan and a teacher guide included.',
+    impact: 'Built to pilot-ready and heading to launch as a SaaS: security review, backups, monitoring plan and a teacher guide included.',
     status: 'Private repo · demo on request',
     links: {},
   },
